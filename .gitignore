@@ -1,0 +1,5 @@
+/showcase-gateway
+/showcase-gateway.exe
+*.exe
+.idea/
+.vscode/

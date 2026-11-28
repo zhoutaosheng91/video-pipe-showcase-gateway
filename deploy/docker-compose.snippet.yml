@@ -1,0 +1,18 @@
+# 合并到线上 compose；对外管理台 nginx 的 /api/ 指到 showcase-gateway，勿直连 video-pipe
+  showcase-gateway:
+    image: ghcr.io/<your-org>/video-pipe-showcase-gateway:latest
+    build:
+      context: ../video-pipe-showcase-gateway
+      dockerfile: Dockerfile
+    environment:
+      LISTEN_ADDR: ":8090"
+      UPSTREAM_URL: "http://video-pipe:8080"
+      STRIP_API_PREFIX: "true"
+      PRICE_MULTIPLIER: "1.25"
+      TRANSFORM_ENABLE: "true"
+      READ_ONLY_MODE: "true"
+    expose:
+      - "8090"
+    restart: unless-stopped
+    networks:
+      - app-net
