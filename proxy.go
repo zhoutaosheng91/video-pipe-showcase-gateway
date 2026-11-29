@@ -115,7 +115,7 @@ func isMutatingAdmin(r *http.Request) bool {
 	if strings.HasPrefix(p, "/api/") {
 		p = strings.TrimPrefix(p, "/api")
 	}
-	if p == "/admin/login" || p == "/public-key" {
+	if p == "/admin/login" || p == "/admin/sms/send" || p == "/admin/sms/login" || p == "/public-key" {
 		return false
 	}
 	return strings.HasPrefix(p, "/admin/") || strings.HasPrefix(p, "/customer/")
