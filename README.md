@@ -1,6 +1,6 @@
 # video-pipe-showcase-gateway
 
-在 **video-pipe** 前的一层反向代理：对外展示用管理台只连本服务；**查询/账单类 JSON** 金额字段按系数放大，其余请求与响应 **原样透传** 到上游。
+在 **video-pipe** 前的一层反向代理。推荐对外账单走 **`/api/showcase/v1/*`**（video-pipe 专库展示价，不经金额系数）；登录等仍透传上游。旧版 **全局 `PRICE_MULTIPLIER`** 仍可作为兜底。
 
 ## 流量
 

@@ -7,6 +7,9 @@ import (
 
 // ShouldTransformResponse 仅对「读接口 + 含费用/单价」的管理端路径做响应改写。
 func ShouldTransformResponse(method, path string) bool {
+	if strings.HasPrefix(path, "/showcase/") || strings.HasPrefix(path, "/api/showcase/") {
+		return false
+	}
 	if method != http.MethodGet && method != http.MethodHead {
 		return false
 	}
